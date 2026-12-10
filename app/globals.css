@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background-color: #f4e7cd;
+  background-image:
+    radial-gradient(circle at 18% 8%, rgba(255, 255, 255, 0.65), transparent 42%),
+    radial-gradient(circle at 88% 92%, rgba(168, 68, 43, 0.12), transparent 52%),
+    repeating-linear-gradient(0deg, rgba(42, 26, 18, 0.03) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(42, 26, 18, 0.022) 0 1px, transparent 1px 4px);
+}
+
+::selection {
+  background: #e0a33a;
+  color: #2a1a12;
+}
+
+@layer components {
+  .paper-panel {
+    @apply border-2 border-ink/80 bg-cream shadow-ticket;
+  }
+
+  .paper-panel-sm {
+    @apply border-2 border-ink/80 bg-cream shadow-ticket-sm;
+  }
+
+  .rivet {
+    @apply pointer-events-none absolute h-2 w-2 rounded-full border border-ink/60 bg-amber/80 shadow-inner;
+  }
+
+  .label {
+    @apply font-mono text-[10px] font-bold uppercase leading-none tracking-[0.22em] text-ink-soft;
+  }
+
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 border-2 border-ink px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.14em] transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-45;
+    box-shadow: 3px 3px 0 0 rgba(42, 26, 18, 0.9);
+  }
+
+  .btn:hover:not(:disabled) {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0 0 rgba(42, 26, 18, 0.9);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 0 rgba(42, 26, 18, 0.9);
+  }
+
+  .btn-primary {
+    @apply btn bg-burgundy text-cream;
+  }
+
+  .btn-amber {
+    @apply btn bg-amber text-ink;
+  }
+
+  .btn-ghost {
+    @apply btn bg-cream text-ink;
+  }
+
+  .field {
+    @apply w-full border-2 border-ink/80 bg-paper px-3 py-2.5 font-mono text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-amber focus:ring-offset-2 focus:ring-offset-cream;
+  }
+
+  .ticket {
+    position: relative;
+    background:
+      radial-gradient(circle at 0 50%, transparent 7px, #fbf3e2 7.5px) left / 51% 100% no-repeat,
+      radial-gradient(circle at 100% 50%, transparent 7px, #fbf3e2 7.5px) right / 51% 100% no-repeat;
+  }
+
+  .meter-ticks {
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(42, 26, 18, 0.55) 0 1px,
+      transparent 1px 10%
+    );
+    opacity: 0.5;
+  }
+
+  .barcode {
+    background-image: repeating-linear-gradient(
+      90deg,
+      #2a1a12 0 2px,
+      transparent 2px 4px,
+      #2a1a12 4px 5px,
+      transparent 5px 9px,
+      #2a1a12 9px 13px,
+      transparent 13px 15px
+    );
+  }
+
+  .stamp {
+    @apply inline-block border-[3px] border-current px-2 py-1 font-mono text-sm font-bold uppercase tracking-[0.2em];
+    transform: rotate(-8deg);
+    opacity: 0.85;
+  }
+}
+
+/* Slim vintage scrollbars */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(42, 26, 18, 0.35) transparent;
+}
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: rgba(42, 26, 18, 0.32);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
